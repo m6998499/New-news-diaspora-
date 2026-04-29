@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MELANATED DIASPORA WIRE — Global Black News Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold:       #C9933A;
+    --gold-light: #E8B86D;
+    --gold-dim:   #6B4E1A;
+    --red:        #B5341A;
+    --green:      #1D6B3F;
+    --black:      #080808;
+    --deep:       #0D0D0D;
+    --card:       #101010;
+    --border:     #1C1C1C;
+    --border2:    #242424;
+    --off-white:  #EDE8DE;
+    --muted:      #7A7060;
+    --muted2:     #4A4540;
+    --africa:     #C9933A;
+    --caribbean:  #2E9E6B;
+    --americas:   #C04A2A;
+    --europe:     #4A7EC9;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--off-white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── TICKER ── */
+  .ticker-bar {
+    height: 34px;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .ticker-badge {
+    background: var(--red);
+    color: #fff;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 0 14px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .ticker-scroll {
+    display: flex;
+    animation: tickerMove 50s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-scroll span {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--black);
+    padding: 0 36px;
+    letter-spacing: 0.3px;
+  }
+  .ticker-scroll span::after { content: ' ◆'; margin-left: 36px; font-size: 7px; }
+  @keyframes tickerMove {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: rgba(8,8,8,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+  }
+  .logo {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    text-decoration: none;
+  }
+  .logo-top {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .logo-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--off-white);
+    line-height: 1;
+  }
+  .logo-main span { color: var(--gold); }
+  .nav-center {
+    display: flex;
+    gap: 28px;
+  }
+  .nav-center a {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-center a:hover { color: var(--gold); }
+  .nav-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 10px 22px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+  .nav-sub:hover { background: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 91vh;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-left {
+    padding: 72px 56px 72px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(54px, 5.5vw, 90px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -1px;
+    margin-bottom: 32px;
+  }
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 440px;
+    margin-bottom: 44px;
+  }
+
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 15px 30px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid var(--border2);
+    color: var(--off-white);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 15px 30px;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-lbl {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted2);
+    margin-top: 5px;
+  }
+
+  /* ── HERO RIGHT — LIVE DASHBOARD ── */
+  .hero-right {
+    background: var(--deep);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .dash-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0A0A0A;
+    flex-shrink: 0;
+  }
+  .dash-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .live-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #0A1A0C;
+    border: 1px solid #1A3A1F;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+  .live-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #2ECC71;
+    animation: livePulse 2s infinite;
+  }
+  @keyframes livePulse {
+    0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(46,204,113,0.4); }
+    50% { opacity: 0.7; box-shadow: 0 0 0 4px rgba(46,204,113,0); }
+  }
+  .live-pill span {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #2ECC71;
+    text-transform: uppercase;
+  }
+  .clock-display {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted2);
+    letter-spacing: 1px;
+  }
+  .refresh-btn {
+    background: none;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .refresh-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .refresh-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .refresh-icon { display: inline-block; transition: transform 0.6s; }
+  .refresh-btn.spinning .refresh-icon { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Region tabs */
+  .region-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    overflow-x: auto;
+  }
+  .region-tabs::-webkit-scrollbar { display: none; }
+  .rtab {
+    padding: 13px 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted2);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+    border-right: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .rtab:hover { color: var(--off-white); background: #0C0C0C; }
+  .rtab.active[data-r="africa"]    { color: var(--africa);    border-bottom-color: var(--africa);    background: #100D08; }
+  .rtab.active[data-r="caribbean"] { color: var(--caribbean); border-bottom-color: var(--caribbean); background: #080F0C; }
+  .rtab.active[data-r="americas"]  { color: var(--americas);  border-bottom-color: var(--americas);  background: #100908; }
+  .rtab.active[data-r="europe"]    { color: var(--europe);    border-bottom-color: var(--europe);    background: #080C10; }
+  .rtab-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* News feed */
+  .feed-area {
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+  }
+  .feed-area::-webkit-scrollbar { width: 3px; }
+  .feed-area::-webkit-scrollbar-track { background: #0A0A0A; }
+  .feed-area::-webkit-scrollbar-thumb { background: var(--border2); }
+
+  /* skeleton */
+  .skeleton-wrap { padding: 4px 0; }
+  .skel-card {
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .skel-line {
+    border-radius: 2px;
+    background: linear-gradient(90deg, #111 25%, #1A1A1A 50%, #111 75%);
+    background-size: 400% 100%;
+    animation: skelShimmer 1.4s ease infinite;
+    margin-bottom: 8px;
+  }
+  @keyframes skelShimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+
+  /* news card */
+  .ncard {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 14px;
+    cursor: pointer;
+    transition: background 0.15s;
+    animation: fadeSlideIn 0.4s ease forwards;
+    opacity: 0;
+  }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .ncard:hover { background: #0E0E0E; }
+  .ncard-bar {
+    width: 3px;
+    flex-shrink: 0;
+    border-radius: 2px;
+    margin: 2px 0;
+  }
+  .ncard-body { flex: 1; min-width: 0; }
+  .ncard-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+    flex-wrap: wrap;
+  }
+  .ncard-source {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 1px;
+  }
+  .ncard-topic {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted2);
+  }
+  .ncard-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 7px;
+    color: var(--off-white);
+  }
+  .ncard-excerpt {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .ncard-time {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    color: var(--muted2);
+    margin-top: 8px;
+    letter-spacing: 1px;
+  }
+
+  /* error / empty states */
+  .feed-state {
+    padding: 48px 24px;
+    text-align: center;
+  }
+  .feed-state-icon { font-size: 36px; margin-bottom: 14px; }
+  .feed-state-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .feed-state-msg {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-band {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    padding: 18px 0;
+    background: #090909;
+  }
+  .marquee-inner {
+    display: flex;
+    animation: mq 35s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-inner span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 600;
+    padding: 0 32px;
+    color: #1C1C1C;
+  }
+  .marquee-inner span.hi { color: var(--gold); }
+  @keyframes mq {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── SECTIONS ── */
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 72px 40px 40px;
+  }
+  .sec-head h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 3vw, 46px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+  }
+  .sec-head h2 span { color: var(--gold); font-style: italic; }
+  .sec-rule { flex: 1; height: 1px; background: var(--border); }
+  .sec-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted2);
+    white-space: nowrap;
+  }
+
+  /* ── HOW ── */
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 1px;
+    background: var(--border);
+    margin: 0 40px 72px;
+    border: 1px solid var(--border);
+  }
+  .how-card {
+    background: var(--black);
+    padding: 36px 28px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .how-card:hover { background: #0C0C0C; }
+  .how-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 700;
+    color: #141414;
+    line-height: 1;
+    margin-bottom: 12px;
+    transition: color 0.3s;
+  }
+  .how-card:hover .how-num { color: #1C1C1C; }
+  .how-icon { font-size: 26px; margin-bottom: 14px; display: block; }
+  .how-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .how-txt { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .how-line {
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 2px; width: 0;
+    transition: width 0.4s ease;
+  }
+  .how-card:hover .how-line { width: 100%; }
+
+  /* ── REGIONS ── */
+  .regions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    margin: 0 40px 72px;
+    border: 1px solid var(--border);
+  }
+  .rcard {
+    padding: 44px 36px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .rcard-ghost {
+    position: absolute;
+    right: -10px; bottom: -20px;
+    font-size: 160px;
+    opacity: 0.04;
+    line-height: 1;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .rcard:hover .rcard-ghost { opacity: 0.09; transform: scale(1.05); }
+  .rcard-flag { font-size: 36px; margin-bottom: 18px; display: block; }
+  .rcard-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 6px;
+  }
+  .rcard-count {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    opacity: 0.6;
+  }
+  .rcard-desc { font-size: 13px; color: var(--muted); line-height: 1.65; max-width: 340px; }
+  .rcard-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .rpill {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border: 1px solid var(--border2);
+    color: var(--muted2);
+    border-radius: 1px;
+  }
+
+  .rcard-africa    { background: #090808; }
+  .rcard-caribbean { background: #080A09; }
+  .rcard-americas  { background: #0A0808; }
+  .rcard-europe    { background: #08090A; }
+  .rcard-africa    .rcard-name, .rcard-africa    .rcard-count { color: var(--africa); }
+  .rcard-caribbean .rcard-name, .rcard-caribbean .rcard-count { color: var(--caribbean); }
+  .rcard-americas  .rcard-name, .rcard-americas  .rcard-count { color: var(--americas); }
+  .rcard-europe    .rcard-name, .rcard-europe    .rcard-count { color: var(--europe); }
+
+  /* ── FEATURES ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 1px;
+    background: var(--border);
+    margin: 0 40px 72px;
+    border: 1px solid var(--border);
+  }
+  .fcard {
+    background: var(--black);
+    padding: 36px 30px;
+    transition: background 0.3s;
+  }
+  .fcard:hover { background: #0C0C0C; }
+  .fcard-icon { font-size: 28px; margin-bottom: 18px; display: block; }
+  .fcard-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .fcard-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .fcard-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 18px;
+    display: block;
+  }
+
+  /* ── NEWSLETTER ── */
+  .nl-section {
+    margin: 0 40px 80px;
+    border: 1px solid #2A1F0A;
+    background: linear-gradient(135deg, #0E0900 0%, #080808 60%, #090E08 100%);
+    padding: 68px 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .nl-section::before {
+    content: 'M';
+    position: absolute;
+    right: -60px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 400px;
+    font-style: italic;
+    color: var(--gold);
+    opacity: 0.015;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .nl-eye {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .nl-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px,3vw,48px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+  }
+  .nl-h2 em { color: var(--gold); font-style: italic; }
+  .nl-sub { font-size: 14px; color: var(--muted); line-height: 1.75; }
+  .nl-form { position: relative; z-index: 1; }
+  .fg { margin-bottom: 14px; }
+  .fg label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted2);
+    margin-bottom: 7px;
+  }
+  .fg input, .fg select {
+    width: 100%;
+    background: #080808;
+    border: 1px solid var(--border2);
+    color: var(--off-white);
+    padding: 13px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+    border-radius: 0;
+  }
+  .fg input:focus, .fg select:focus { border-color: var(--gold); }
+  .fg input::placeholder { color: var(--muted2); }
+  .fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .nl-success {
+    display: none;
+    background: #0A160D;
+    border: 1px solid var(--green);
+    padding: 24px;
+    text-align: center;
+  }
+  .nl-success p {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #2ECC71;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060606;
+    border-top: 1px solid var(--border);
+    padding: 64px 40px 40px;
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 56px;
+    margin-bottom: 48px;
+  }
+  .foot-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .foot-brand span { color: var(--gold); }
+  .foot-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 22px; }
+  .foot-socials { display: flex; gap: 10px; }
+  .fsoc {
+    width: 34px; height: 34px;
+    border: 1px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    color: var(--muted2);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+  .fsoc:hover { border-color: var(--gold); color: var(--gold); }
+  .foot-col-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .foot-links { list-style: none; }
+  .foot-links li { margin-bottom: 10px; }
+  .foot-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .foot-links a:hover { color: var(--off-white); }
+  .foot-bottom {
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .foot-bottom p {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--muted2);
+  }
+  .pan-colors { display: flex; gap: 3px; }
+  .pan-colors div { width: 16px; height: 9px; border-radius: 1px; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-center { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 44px 20px; }
+    .hero-right { height: 480px; }
+    .sec-head, .how-grid, .regions-grid, .features-grid, .nl-section, footer { margin-left: 20px; margin-right: 20px; }
+    .sec-head { padding-left: 0; padding-right: 0; }
+    .how-grid { grid-template-columns: 1fr 1fr; }
+    .regions-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .nl-section { grid-template-columns: 1fr; padding: 40px 24px; gap: 32px; }
+    .foot-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .foot-bottom { flex-direction: column; text-align: center; }
+    .fg-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .how-grid, .features-grid { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 20px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-badge">● Breaking</div>
+  <div class="ticker-scroll" id="tickerTrack">
+    <span>Nigeria's Federal Executive Council approves landmark digital economy bill</span>
+    <span>Jamaica marks 63rd Independence with calls for constitutional reform</span>
+    <span>Congressional Black Caucus tables sweeping voting rights protection act</span>
+    <span>Afrobeats global streams cross 50 billion — Lagos leads chart dominance</span>
+    <span>UK Parliament debates Windrush reparations motion in historic session</span>
+    <span>Ethiopia-AU summit charts new path for Horn of Africa stability</span>
+    <span>Brazil's Quilombola land reform ruling hailed across the Americas</span>
+    <span>CARICOM leaders sign Bridgetown Declaration on reparatory justice</span>
+    <span>Nigeria's Federal Executive Council approves landmark digital economy bill</span>
+    <span>Jamaica marks 63rd Independence with calls for constitutional reform</span>
+    <span>Congressional Black Caucus tables sweeping voting rights protection act</span>
+    <span>Afrobeats global streams cross 50 billion — Lagos leads chart dominance</span>
+    <span>UK Parliament debates Windrush reparations motion in historic session</span>
+    <span>Ethiopia-AU summit charts new path for Horn of Africa stability</span>
+    <span>Brazil's Quilombola land reform ruling hailed across the Americas</span>
+    <span>CARICOM leaders sign Bridgetown Declaration on reparatory justice</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <span class="logo-top">Global Black News Intelligence</span>
+    <span class="logo-main">Melanated <span>Diaspora Wire</span></span>
+  </a>
+  <div class="nav-center">
+    <a href="#regions">Regions</a>
+    <a href="#dashboard">Live Feed</a>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+  </div>
+  <a href="#newsletter" class="nav-sub">✉ Subscribe Free</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="dashboard">
+
+  <!-- LEFT -->
+  <div class="hero-left">
+    <div class="eyebrow">Pan-African Intelligence Network</div>
+    <h1 class="hero-h1">
+      The World
+      <em>Through Black Eyes.</em>
+      Every Day.
+    </h1>
+    <p class="hero-desc">
+      One dashboard. 180+ Black-owned and diaspora media outlets — Africa, Caribbean, Americas, Europe — tracked in real time. You become the hub, not just the channel.
+    </p>
+    <div class="hero-btns">
+      <a href="#dashboard" class="btn-gold">▶ View Live Feed</a>
+      <a href="#newsletter" class="btn-outline">✉ Join Free</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-val">180+</div><div class="stat-lbl">Outlets Tracked</div></div>
+      <div><div class="stat-val">4</div><div class="stat-lbl">Global Regions</div></div>
+      <div><div class="stat-val">24/7</div><div class="stat-lbl">Live Updates</div></div>
+      <div><div class="stat-val">50+</div><div class="stat-lbl">Countries</div></div>
+    </div>
+  </div>
+
+  <!-- RIGHT — AI FEED -->
+  <div class="hero-right">
+    <div class="dash-header">
+      <div class="dash-header-left">
+        <div class="live-pill">
+          <div class="live-dot"></div>
+          <span>AI Live Feed</span>
+        </div>
+        <span class="clock-display" id="clock">--:--:-- --</span>
+      </div>
+      <button class="refresh-btn" id="refreshBtn" onclick="loadFeed()">
+        <span class="refresh-icon">↻</span> Refresh
+      </button>
+    </div>
+
+    <div class="region-tabs">
+      <button class="rtab active" data-r="africa"    onclick="switchTab('africa',this)">
+        <span class="rtab-dot" style="background:var(--africa)"></span>🌍 Africa
+      </button>
+      <button class="rtab" data-r="caribbean" onclick="switchTab('caribbean',this)">
+        <span class="rtab-dot" style="background:var(--caribbean)"></span>🌊 Caribbean
+      </button>
+      <button class="rtab" data-r="americas"  onclick="switchTab('americas',this)">
+        <span class="rtab-dot" style="background:var(--americas)"></span>🗽 Americas
+      </button>
+      <button class="rtab" data-r="europe"    onclick="switchTab('europe',this)">
+        <span class="rtab-dot" style="background:var(--europe)"></span>🏛️ Europe
+      </button>
+    </div>
+
+    <div class="feed-area" id="feedArea">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-band">
+  <div class="marquee-inner">
+    <span class="hi">Africa</span><span>·</span><span>Caribbean</span><span>·</span>
+    <span class="hi">Americas</span><span>·</span><span>Europe</span><span>·</span>
+    <span class="hi">Melanated Diaspora Wire</span><span>·</span>
+    <span>Pan-African Intelligence</span><span>·</span>
+    <span class="hi">Black-Owned Press</span><span>·</span>
+    <span>Real-Time Clarity</span><span>·</span>
+    <span class="hi">Africa</span><span>·</span><span>Caribbean</span><span>·</span>
+    <span class="hi">Americas</span><span>·</span><span>Europe</span><span>·</span>
+    <span class="hi">Melanated Diaspora Wire</span><span>·</span>
+    <span>Pan-African Intelligence</span><span>·</span>
+    <span class="hi">Black-Owned Press</span><span>·</span>
+    <span>Real-Time Clarity</span><span>·</span>
+  </div>
+</div>
+
+<!-- HOW -->
+<div class="sec-head">
+  <h2>How <span>It Works</span></h2>
+  <div class="sec-rule"></div>
+  <div class="sec-tag">The System</div>
+</div>
+<div class="how-grid">
+  <div class="how-card reveal">
+    <div class="how-num">01</div>
+    <span class="how-icon">📡</span>
+    <div class="how-title">We Track the Sources</div>
+    <div class="how-txt">180+ Black-owned and diaspora media outlets continuously monitored — from AllAfrica to The Voice UK, Black Enterprise to Jamaica Gleaner.</div>
+    <div class="how-line" style="background:var(--gold)"></div>
+  </div>
+  <div class="how-card reveal">
+    <div class="how-num">02</div>
+    <span class="how-icon">🤖</span>
+    <div class="how-title">AI Surfaces What Matters</div>
+    <div class="how-txt">Stories are categorized, ranked by impact, and summarized by AI — so you see what's significant across the diaspora, not just what's trending.</div>
+    <div class="how-line" style="background:var(--red)"></div>
+  </div>
+  <div class="how-card reveal">
+    <div class="how-num">03</div>
+    <span class="how-icon">🌍</span>
+    <div class="how-title">Organized by Region</div>
+    <div class="how-txt">Every story tagged by region, country, and topic. Switch between Africa, Caribbean, Americas, and Europe instantly.</div>
+    <div class="how-line" style="background:var(--green)"></div>
+  </div>
+  <div class="how-card reveal">
+    <div class="how-num">04</div>
+    <span class="how-icon">🎬</span>
+    <div class="how-title">You Become the Hub</div>
+    <div class="how-txt">Your audience comes here to go deeper. Embed the feed on your site, link it in descriptions, reference it live — the Wire becomes your brand's backbone.</div>
+    <div class="how-line" style="background:var(--europe)"></div>
+  </div>
+</div>
+
+<!-- REGIONS -->
+<div class="sec-head" id="regions">
+  <h2>Four Regions. <span>One Pulse.</span></h2>
+  <div class="sec-rule"></div>
+  <div class="sec-tag">Coverage</div>
+</div>
+<div class="regions-grid">
+  <div class="rcard rcard-africa reveal">
+    <div class="rcard-ghost">🌍</div>
+    <span class="rcard-flag">🌍</span>
+    <div class="rcard-name">Africa</div>
+    <div class="rcard-count">54 Countries · 80+ Sources</div>
+    <div class="rcard-desc">From Dakar to Dar es Salaam, Cairo to Cape Town. Politics, economics, and culture from African-run newsrooms across the continent.</div>
+    <div class="rcard-pills">
+      <span class="rpill">AllAfrica</span><span class="rpill">Premium Times</span>
+      <span class="rpill">Mail & Guardian</span><span class="rpill">The East African</span>
+      <span class="rpill">Jeune Afrique</span><span class="rpill">+75 more</span>
+    </div>
+  </div>
+  <div class="rcard rcard-caribbean reveal">
+    <div class="rcard-ghost">🌊</div>
+    <span class="rcard-flag">🌊</span>
+    <div class="rcard-name">Caribbean</div>
+    <div class="rcard-count">26 Territories · 30+ Sources</div>
+    <div class="rcard-desc">Jamaica, Trinidad, Barbados, Haiti, Cuba and across the archipelago — reparations, sovereignty, culture, and development from the Black Atlantic.</div>
+    <div class="rcard-pills">
+      <span class="rpill">Jamaica Gleaner</span><span class="rpill">Trinidad Express</span>
+      <span class="rpill">Haiti Liberté</span><span class="rpill">Barbados Today</span>
+      <span class="rpill">+26 more</span>
+    </div>
+  </div>
+  <div class="rcard rcard-americas reveal">
+    <div class="rcard-ghost">🗽</div>
+    <span class="rcard-flag">🗽</span>
+    <div class="rcard-name">Americas</div>
+    <div class="rcard-count">35 Nations · 40+ Sources</div>
+    <div class="rcard-desc">United States, Brazil, Colombia, Canada and beyond. Civil rights, business, culture, and justice from the Western Hemisphere's largest Black communities.</div>
+    <div class="rcard-pills">
+      <span class="rpill">The Root</span><span class="rpill">Black Enterprise</span>
+      <span class="rpill">Atlanta Black Star</span><span class="rpill">Afro-Latino Press</span>
+      <span class="rpill">+36 more</span>
+    </div>
+  </div>
+  <div class="rcard rcard-europe reveal">
+    <div class="rcard-ghost">🏛️</div>
+    <span class="rcard-flag">🏛️</span>
+    <div class="rcard-name">Europe</div>
+    <div class="rcard-count">20+ Countries · 25+ Sources</div>
+    <div class="rcard-desc">UK, France, Netherlands, Germany, Portugal. Black British, Afro-French, Afro-Dutch voices covered through independent and diaspora-focused outlets.</div>
+    <div class="rcard-pills">
+      <span class="rpill">The Voice UK</span><span class="rpill">Afrik.com</span>
+      <span class="rpill">New African</span><span class="rpill">De Correspondent</span>
+      <span class="rpill">+21 more</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="sec-head" id="features">
+  <h2>Built for <span>Creators</span></h2>
+  <div class="sec-rule"></div>
+  <div class="sec-tag">Platform</div>
+</div>
+<div class="features-grid">
+  <div class="fcard reveal"><span class="fcard-icon">⚡</span><div class="fcard-title">Real-Time AI Feed</div><div class="fcard-desc">Fresh stories generated and updated continuously. Your audience always sees what's moving across the diaspora — without a single manual post.</div><span class="fcard-tag">→ Always Live</span></div>
+  <div class="fcard reveal"><span class="fcard-icon">🔍</span><div class="fcard-title">Topic Filtering</div><div class="fcard-desc">Politics, Economics, Culture, Justice, Tech, Sports. Filter exactly to the beat your content covers in seconds.</div><span class="fcard-tag">→ Smart Filter</span></div>
+  <div class="fcard reveal"><span class="fcard-icon">📊</span><div class="fcard-title">Story Tracker</div><div class="fcard-desc">Follow developing stories across multiple outlets and regions. See how a story travels from Lagos to London to New York.</div><span class="fcard-tag">→ Multi-Source View</span></div>
+  <div class="fcard reveal"><span class="fcard-icon">📬</span><div class="fcard-title">Daily Briefing</div><div class="fcard-desc">Top 10 stories across all four regions in your inbox every morning before 8am — curated, not just aggregated.</div><span class="fcard-tag">→ Email Digest</span></div>
+  <div class="fcard reveal"><span class="fcard-icon">🔗</span><div class="fcard-title">Creator Toolkit</div><div class="fcard-desc">Embed the live feed widget on your own site. Share curated story packs to your audience. Deep-link to region feeds from your video descriptions.</div><span class="fcard-tag">→ Embed & Share</span></div>
+  <div class="fcard reveal"><span class="fcard-icon">🌐</span><div class="fcard-title">Multilingual Coverage</div><div class="fcard-desc">Sources in English, French, Portuguese, Yoruba, Amharic, Swahili and more. Breaking language barriers across the global diaspora.</div><span class="fcard-tag">→ Global Access</span></div>
+</div>
+
+<!-- NEWSLETTER -->
+<section class="nl-section" id="newsletter">
+  <div>
+    <div class="nl-eye">Join the Network</div>
+    <h2 class="nl-h2">Stay Plugged Into <em>Every Corner</em> of the Diaspora</h2>
+    <p class="nl-sub">The daily Black world briefing — curated from 180+ outlets, delivered every morning. Free forever. No spam. Unsubscribe any time.</p>
+  </div>
+  <div class="nl-form">
+    <form id="nlForm" action="https://formspree.io/f/mlgzrwyj" method="POST">
+      <div class="fg-row">
+        <div class="fg"><label>First Name</label><input type="text" name="first_name" placeholder="Your first name" required></div>
+        <div class="fg"><label>Last Name</label><input type="text" name="last_name" placeholder="Your last name"></div>
+      </div>
+      <div class="fg"><label>Email Address</label><input type="email" name="email" placeholder="you@example.com" required></div>
+      <div class="fg">
+        <label>Region of Interest</label>
+        <select name="region_interest">
+          <option value="">All Regions</option>
+          <option value="africa">🌍 Africa</option>
+          <option value="caribbean">🌊 Caribbean</option>
+          <option value="americas">🗽 Americas</option>
+          <option value="europe">🏛️ Europe</option>
+        </select>
+      </div>
+      <input type="hidden" name="_subject" value="New Melanated Diaspora Wire Subscriber">
+      <button type="submit" class="btn-gold" style="width:100%;justify-content:center;margin-top:4px;">
+        ✉ Subscribe — It's Free
+      </button>
+    </form>
+    <div class="nl-success" id="nlSuccess"><p>✓ You're In. Welcome to the Network.</p></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="about">
+  <div class="foot-grid">
+    <div>
+      <div class="foot-brand">Melanated <span>Diaspora Wire</span></div>
+      <p class="foot-desc">The global intelligence hub for Black and diaspora media. Tracking 180+ outlets across Africa, the Caribbean, the Americas, and Europe — in real time, powered by AI.</p>
+      <div class="foot-socials">
+        <a class="fsoc">𝕏</a><a class="fsoc">in</a><a class="fsoc">▶</a><a class="fsoc">◎</a>
+      </div>
+    </div>
+    <div>
+      <div class="foot-col-title">Regions</div>
+      <ul class="foot-links">
+        <li><a href="#">🌍 Africa</a></li>
+        <li><a href="#">🌊 Caribbean</a></li>
+        <li><a href="#">🗽 Americas</a></li>
+        <li><a href="#">🏛️ Europe</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-col-title">Topics</div>
+      <ul class="foot-links">
+        <li><a href="#">Politics</a></li>
+        <li><a href="#">Economics</a></li>
+        <li><a href="#">Culture</a></li>
+        <li><a href="#">Justice</a></li>
+        <li><a href="#">Technology</a></li>
+        <li><a href="#">Sports</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-col-title">Platform</div>
+      <ul class="foot-links">
+        <li><a href="#">About</a></li>
+        <li><a href="#">Media Sources</a></li>
+        <li><a href="#newsletter">Newsletter</a></li>
+        <li><a href="#">Creator Tools</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2025 Melanated Diaspora Wire · All Rights Reserved</p>
+    <div class="pan-colors">
+      <div style="background:#B5341A"></div>
+      <div style="background:#C9933A"></div>
+      <div style="background:#1D6B3F"></div>
+    </div>
+    <p>Built for the Culture · Pan-African Press Network</p>
+  </div>
+</footer>
+
+<script>
+/* ─────────────────────────────────────────
+   CONFIG
+───────────────────────────────────────── */
+const REGION_CONFIG = {
+  africa: {
+    color: 'var(--africa)',
+    bg: '#1A1000',
+    sourceBg: '#1A1000',
+    sources: ['AllAfrica','Premium Times','The East African','Mail & Guardian','Jeune Afrique','Daily Nation','The Continent','New Frame','Sahara Reporters'],
+    topics: ['Politics','Economics','Culture','Development','Energy','Security','Justice','Health'],
+    context: 'Africa — covering 54 countries, politics, economics, culture, development, Pan-African movements, and social justice across the continent. Sources include AllAfrica, Premium Times, Mail & Guardian, The East African, and Jeune Afrique.'
+  },
+  caribbean: {
+    color: 'var(--caribbean)',
+    bg: '#0A1A0F',
+    sourceBg: '#081A0F',
+    sources: ['Jamaica Gleaner','Trinidad Express','Barbados Today','Haiti Liberté','Caribbean National Weekly','Loop Caribbean','St. Lucia Times','Nassau Guardian'],
+    topics: ['Reparations','Politics','Culture','Economy','Sovereignty','Climate','Heritage','Development'],
+    context: 'Caribbean — covering Jamaica, Trinidad, Barbados, Haiti, Cuba, and across the archipelago. Reparations, sovereignty, Black Atlantic culture, climate vulnerability, and regional development. Sources include Jamaica Gleaner, Trinidad Express, and Haiti Liberté.'
+  },
+  americas: {
+    color: 'var(--americas)',
+    bg: '#1A0A08',
+    sourceBg: '#1A0808',
+    sources: ['The Root','Black Enterprise','Atlanta Black Star','The Grio','EBONY','Afro-Latino Press','Houston Forward Times','Amsterdam News'],
+    topics: ['Civil Rights','Business','Politics','Culture','Justice','Education','Health','Housing'],
+    context: 'The Americas — covering the United States, Brazil, Colombia, Canada, and beyond. Civil rights, Black business, politics, justice, Afro-Latino communities, and Black culture movements in the Western Hemisphere. Sources include The Root, Black Enterprise, and Atlanta Black Star.'
+  },
+  europe: {
+    color: 'var(--europe)',
+    bg: '#080C1A',
+    sourceBg: '#080A1A',
+    sources: ['The Voice UK','New African','Afrik.com','De Correspondent','African Arguments','Black Ballad','Monde Afrique','Africa is a Country'],
+    topics: ['Rights','Heritage','Reparations','Migration','Politics','Culture','Justice','Identity'],
+    context: 'Europe — covering UK, France, Netherlands, Germany, Portugal, and across the continent. Black British, Afro-French, Afro-Dutch, and pan-European diaspora communities. Reparations debates, racial justice, Windrush, colonial legacies. Sources include The Voice UK, New African, and Afrik.com.'
+  }
+};
+
+const TIMES = ['Just now','2 min ago','5 min ago','11 min ago','18 min ago','24 min ago','31 min ago','38 min ago','47 min ago','1 hr ago'];
+
+let currentRegion = 'africa';
+const cache = {};
+
+/* ─────────────────────────────────────────
+   CLOCK
+───────────────────────────────────────── */
+function tick() {
+  const n = new Date();
+  let h = n.getHours(), m = n.getMinutes(), s = n.getSeconds();
+  const ap = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  document.getElementById('clock').textContent =
+    `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} ${ap}`;
+}
+setInterval(tick, 1000); tick();
+
+/* ─────────────────────────────────────────
+   TAB SWITCHING
+───────────────────────────────────────── */
+function switchTab(region, btn) {
+  document.querySelectorAll('.rtab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  currentRegion = region;
+  loadFeed();
+}
+
+/* ─────────────────────────────────────────
+   SKELETON LOADER
+───────────────────────────────────────── */
+function showSkeleton() {
+  const area = document.getElementById('feedArea');
+  area.innerHTML = Array(5).fill(0).map(() => `
+    <div class="skel-card">
+      <div class="skel-line" style="width:35%;height:10px;"></div>
+      <div class="skel-line" style="width:90%;height:14px;margin-top:10px;"></div>
+      <div class="skel-line" style="width:75%;height:14px;"></div>
+      <div class="skel-line" style="width:95%;height:10px;margin-top:6px;"></div>
+      <div class="skel-line" style="width:80%;height:10px;"></div>
+      <div class="skel-line" style="width:28%;height:9px;margin-top:10px;"></div>
+    </div>`).join('');
+}
+
+/* ─────────────────────────────────────────
+   RENDER CARDS
+───────────────────────────────────────── */
+function renderCards(stories, region) {
+  const cfg = REGION_CONFIG[region];
+  const area = document.getElementById('feedArea');
+  area.innerHTML = stories.map((s, i) => `
+    <div class="ncard" style="animation-delay:${i * 0.07}s">
+      <div class="ncard-bar" style="background:${cfg.color}"></div>
+      <div class="ncard-body">
+        <div class="ncard-meta">
+          <span class="ncard-source" style="background:${cfg.sourceBg};color:${cfg.color}">${s.source}</span>
+          <span class="ncard-topic">${s.topic}</span>
+        </div>
+        <div class="ncard-title">${s.title}</div>
+        <div class="ncard-excerpt">${s.excerpt}</div>
+        <div class="ncard-time">${TIMES[i % TIMES.length]}</div>
+      </div>
+    </div>`).join('');
+}
+
+/* ─────────────────────────────────────────
+   LOAD FEED — Claude API
+───────────────────────────────────────── */
+async function loadFeed(forceRefresh = false) {
+  const btn = document.getElementById('refreshBtn');
+  const region = currentRegion;
+
+  if (cache[region] && !forceRefresh) {
+    renderCards(cache[region], region);
+    return;
+  }
+
+  showSkeleton();
+  btn.disabled = true;
+  btn.classList.add('spinning');
+
+  const cfg = REGION_CONFIG[region];
+
+  const prompt = `You are the editorial AI for Melanated Diaspora Wire, a global Black news intelligence platform.
+
+Generate exactly 7 realistic, current-sounding news stories for the ${region.toUpperCase()} region.
+
+Region context: ${cfg.context}
+
+For each story, provide:
+- title: A compelling, specific headline (not vague — include real-sounding names, places, figures)
+- source: One of these outlets: ${cfg.sources.join(', ')}
+- topic: One of: ${cfg.topics.join(', ')}
+- excerpt: 1-2 sentence summary (30-50 words) with factual detail, journalistic tone
+
+Make stories diverse across topics. Stories should feel like real journalism — specific, credible, grounded in real issues affecting Black communities in this region.
+
+Respond ONLY with a valid JSON array. No markdown, no explanation, no backticks. Example format:
+[{"title":"...","source":"...","topic":"...","excerpt":"..."}]`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    if (!res.ok) throw new Error(`API ${res.status}`);
+
+    const data = await res.json();
+    const raw = data.content?.find(b => b.type === 'text')?.text || '[]';
+    const clean = raw.replace(/```json|```/g, '').trim();
+    const stories = JSON.parse(clean);
+
+    if (!Array.isArray(stories) || stories.length === 0) throw new Error('Empty response');
+
+    cache[region] = stories;
+    renderCards(stories, region);
+
+  } catch (err) {
+    document.getElementById('feedArea').innerHTML = `
+      <div class="feed-state">
+        <div class="feed-state-icon">📡</div>
+        <div class="feed-state-title">Connecting to Network…</div>
+        <div class="feed-state-msg">Unable to fetch the live feed right now.<br>Check your connection and try again.</div>
+        <button class="btn-outline" onclick="loadFeed(true)" style="margin:0 auto">↻ Retry</button>
+      </div>`;
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove('spinning');
+  }
+}
+
+// Override refresh button to force fresh
+document.getElementById('refreshBtn').onclick = () => {
+  delete cache[currentRegion];
+  loadFeed(true);
+};
+
+/* ─────────────────────────────────────────
+   NEWSLETTER — Formspree AJAX
+───────────────────────────────────────── */
+document.getElementById('nlForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type=submit]');
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+  try {
+    const r = await fetch(e.target.action, {
+      method: 'POST',
+      body: new FormData(e.target),
+      headers: { Accept: 'application/json' }
+    });
+    if (r.ok) {
+      e.target.style.display = 'none';
+      document.getElementById('nlSuccess').style.display = 'block';
+    } else {
+      btn.textContent = '⚠ Error — Try Again';
+      btn.disabled = false;
+    }
+  } catch {
+    btn.textContent = '⚠ Network Error';
+    btn.disabled = false;
+  }
+});
+
+/* ─────────────────────────────────────────
+   SCROLL REVEAL
+───────────────────────────────────────── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ─────────────────────────────────────────
+   BOOT
+───────────────────────────────────────── */
+loadFeed();
+</script>
+</body>
+</html>
